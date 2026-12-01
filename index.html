@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261201-2">
+  <link rel="stylesheet" href="styles.css?v=20261201-3">
 </head>
 <body>
   <header class="topbar">
@@ -32,7 +32,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-dot"></span> IL TUO MONDO, IN UN LIBRO</p>
         <h1>Le storie non si<br>aspettano. Si <em>creano.</em></h1>
-        <p class="hero-text">Dai una forma alle tue idee: inventa i personaggi, costruisci le pagine e prepara un libro illustrato tutto tuo.</p>
+        <p class="hero-text">Scrivi il tuo prompt: InkLunia crea una prima storia con disegni originali. Poi riscrivi le scene e dai al libro la tua voce.</p>
         <div class="hero-actions">
           <button class="button button-primary" data-scroll="laboratorio">Crea la tua storia <span aria-hidden="true">→</span></button>
           <a class="text-link" href="#ispirazioni">Guarda cosa puoi creare <span aria-hidden="true">↓</span></a>
@@ -81,7 +81,7 @@
 
     <section class="workspace-section" id="laboratorio">
       <div class="section-wrap workspace-wrap">
-        <div class="workspace-intro"><div><p class="eyebrow">IL LABORATORIO INKLUNIA</p><h2>La prossima storia<br>è tutta <em>tua.</em></h2></div><p>Scrivi, riordina, prova. La bozza si salva automaticamente su questo dispositivo mentre lavori.</p></div>
+        <div class="workspace-intro"><div><p class="eyebrow">IL LABORATORIO INKLUNIA</p><h2>Tu dai il prompt.<br>InkLunia crea il <em>mondo.</em></h2></div><p>Descrivi la storia che hai in mente: InkLunia prepara una prima bozza illustrata, che puoi poi modificare pagina per pagina.</p></div>
         <div class="builder-shell">
           <aside class="builder-sidebar">
             <div class="sidebar-top"><span class="sidebar-label">I TUOI PROGETTI</span><button class="icon-button" id="newBookBtn" aria-label="Crea un nuovo libro" title="Nuovo libro">＋</button></div>
@@ -96,11 +96,12 @@
               <label class="field field-wide">Titolo del libro<input id="bookTitle" type="text" maxlength="90" placeholder="Es. Lino e il cuore del bosco"></label>
               <label class="field">Tipo di libro<select id="bookType"><option>Storia illustrata</option><option>Libro da colorare</option><option>Fiaba della buonanotte</option><option>Libro educativo</option></select></label>
               <label class="field">Lingua<select id="bookLanguage"><option>Italiano</option><option>English</option><option>Français</option><option>Deutsch</option><option>Español</option></select></label>
-              <label class="field field-wide">Idea o trama<textarea id="bookIdea" rows="3" placeholder="Chi incontriamo? Che cosa succede? Quale sorpresa aspetta il protagonista?"></textarea><span class="field-hint">Non serve avere già tutto in mente. La prima frase basta.</span></label>
+              <label class="field field-wide prompt-field">Il tuo prompt<textarea id="bookIdea" rows="4" placeholder="Es. Una volpe astronauta parte per la luna per riportare a casa una stella smarrita. Tono allegro, per bambini di 6 anni."></textarea><span class="field-hint">Descrivi personaggi, ambientazione, età di chi legge e atmosfera. Anche poche righe bastano.</span></label>
             </div>
-            <div class="outline-row"><div><strong>Le pagine del libro</strong><span id="pageCount">0 pagine</span></div><div class="page-actions"><button class="button button-soft" id="outlineBtn"><span>✦</span> Crea una scaletta</button><button class="button button-soft" id="addPageBtn">＋ Aggiungi pagina</button></div></div>
+            <div class="generate-panel"><button class="button button-primary generate-button" id="generateBtn"><span aria-hidden="true">✦</span> Crea storia e disegni dal prompt</button><span>Testo e illustrazioni di partenza, pronti da personalizzare.</span></div>
+            <div class="outline-row"><div><strong>Le pagine del libro</strong><span id="pageCount">0 pagine</span></div><div class="page-actions"><button class="button button-soft" id="outlineBtn"><span>✦</span> Solo scaletta</button><button class="button button-soft" id="addPageBtn">＋ Aggiungi pagina</button></div></div>
             <div class="page-list" id="pageList"></div>
-            <div class="engine-note"><span class="note-icon">✧</span><p><strong>Illustrazioni:</strong> carica le tue immagini e scrivi la descrizione della scena. La generazione automatica verrà aggiunta quando sarà collegato il motore grafico.</p></div>
+            <div class="engine-note"><span class="note-icon">✧</span><p><strong>Come crea InkLunia:</strong> questa demo genera storie e disegni vettoriali direttamente nel browser a partire dal prompt, senza inviarlo a servizi esterni. Le immagini sono bozze creative modificabili; per illustrazioni fotorealistiche o modelli AI servirà collegare un motore dedicato.</p></div>
           </section>
         </div>
         <div class="workspace-foot"><span>✦</span> I progetti vengono conservati in questo browser. Scarica il PDF per tenerne una copia.</div>
@@ -110,7 +111,7 @@
     <section class="pricing-section section-wrap" id="piani">
       <div class="pricing-heading"><p class="eyebrow">UN LABORATORIO CHE CRESCE CON TE</p><h2>La fantasia è gratis.<br>Gli strumenti <em>crescono insieme.</em></h2><p>La prima versione di InkLunia è aperta a tutti. Stiamo definendo il modo giusto per sostenere le funzioni avanzate.</p></div>
       <div class="pricing-grid">
-        <article class="price-card"><span class="price-tag">PER COMINCIARE</span><h3>Base</h3><p class="price-description">Tutto quello che serve per dare ordine alle prime idee.</p><div class="price-value">Gratis <small>sempre</small></div><ul><li>Progetti salvati nel browser</li><li>Editor di pagine e testi</li><li>Caricamento delle tue immagini</li><li>Esportazione PDF</li></ul><button class="button button-outline full-width" data-scroll="laboratorio">Apri il laboratorio</button></article>
+        <article class="price-card"><span class="price-tag">PER COMINCIARE</span><h3>Base</h3><p class="price-description">Tutto quello che serve per dare ordine alle prime idee.</p><div class="price-value">Gratis <small>sempre</small></div><ul><li>Progetti salvati nel browser</li><li>Storie e disegni dal prompt</li><li>Caricamento delle tue immagini</li><li>Esportazione PDF</li></ul><button class="button button-outline full-width" data-scroll="laboratorio">Apri il laboratorio</button></article>
         <article class="price-card price-featured"><span class="price-tag">IN PREPARAZIONE</span><h3>InkLunia Plus</h3><p class="price-description">Più spazio e strumenti per libri pronti a partire.</p><div class="price-value">In arrivo</div><ul><li>Progetti e salvataggio cloud</li><li>Impaginazione avanzata</li><li>Generazione di illustrazioni</li><li>Esportazioni per la stampa</li></ul><button class="button button-light full-width" disabled>Abbonamento in arrivo</button></article>
         <article class="price-card"><span class="price-tag">SE TI VA</span><h3>Offerta libera</h3><p class="price-description">Un contributo facoltativo per aiutare il progetto a crescere.</p><div class="price-value">A tua scelta</div><ul><li>Nessun pagamento obbligatorio</li><li>Nessun rinnovo automatico</li><li>Sostieni nuove funzioni</li><li>Ogni contributo conta</li></ul><button class="button button-outline full-width" id="donationBtn">Contributo in arrivo</button></article>
       </div>
@@ -124,6 +125,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="modal-backdrop" id="previewModal" aria-hidden="true"><section class="preview-modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle"><button class="modal-close" id="closePreview" aria-label="Chiudi anteprima">×</button><div id="previewContent"></div></section></div>
   <div id="printDocument" aria-hidden="true"></div>
-  <script src="app.js?v=20261201-2"></script>
+  <script src="app.js?v=20261201-3"></script>
 </body>
 </html>
