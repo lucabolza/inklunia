@@ -112,7 +112,7 @@
         <input class="page-title" data-key="title" type="text" maxlength="100" placeholder="Titolo della scena" value="${escapeHtml(page.title || '')}" aria-label="Titolo della pagina ${index + 1}">
         <textarea class="page-story" data-key="story" rows="3" placeholder="Scrivi qui il testo di questa pagina…" aria-label="Testo della pagina ${index + 1}">${escapeHtml(page.story || '')}</textarea>
         <textarea class="page-prompt" data-key="prompt" rows="3" placeholder="Descrivi l’illustrazione che immagini…" aria-label="Descrizione illustrazione della pagina ${index + 1}">${escapeHtml(page.prompt || '')}</textarea>
-        <div class="page-image-tools"><label class="upload-button">＋ Carica immagine<input type="file" accept="image/png,image/jpeg,image/webp" data-upload aria-label="Carica immagine della pagina ${index + 1}"></label>${page.image ? `<img class="page-thumb" src="${page.image}" alt="Illustrazione caricata per la pagina ${index + 1}"><button type="button" class="remove-image" data-clear-image>Rimuovi immagine</button>` : '<span class="image-status">JPG, PNG o WebP · max 5 MB</span>'}</div>
+        <div class="page-image-tools"><label class="upload-button">＋ Carica immagine<input type="file" accept="image/png,image/jpeg,image/webp" data-upload aria-label="Carica immagine della pagina ${index + 1}"></label>${page.image ? `<img class="page-thumb" src="${page.image}" alt="${page.generatedImage ? 'Disegno generato' : 'Illustrazione caricata'} per la pagina ${index + 1}"><span class="image-status">${page.generatedImage ? 'Disegno creato dal prompt' : 'Immagine aggiunta'}</span>${page.generatedImage ? '<button type="button" class="remove-image" data-regenerate-image>Ridisegna dal prompt</button>' : ''}<button type="button" class="remove-image" data-clear-image>Rimuovi</button>` : '<span class="image-status">JPG, PNG o WebP · max 5 MB</span>'}</div>
       </div></article>`).join('');
     list.querySelectorAll('.page-card').forEach(card => {
       const page = book.pages.find(item => item.id === card.dataset.page);
@@ -127,11 +127,15 @@
         if (!file.type.startsWith('image/')) { toast('Scegli un file immagine.'); return; }
         if (file.size > 5 * 1024 * 1024) { toast('Immagine troppo grande: scegli un file sotto i 5 MB.'); event.target.value = ''; return; }
         try {
-          page.image = await compressImage(file);
+          page.image = await compressImage(file); page.generatedImage = false;
           renderEditor(); save(); toast('Illustrazione aggiunta alla pagina.');
         } catch { toast('Non riesco a leggere questa immagine. Prova con un JPG o PNG.'); }
       });
       card.querySelector('[data-clear-image]')?.addEventListener('click', () => { page.image = ''; renderEditor(); save(); });
+      card.querySelector('[data-regenerate-image]')?.addEventListener('click', () => {
+        page.image = makeIllustration(book, page, index); page.generatedImage = true;
+        renderEditor(); save(); toast('Disegno aggiornato dal prompt della pagina.');
+      });
     });
   }
   function compressImage(file) {
@@ -216,18 +220,25 @@
     if (prompt.length < 8) { toast('Scrivi un prompt un po’ più dettagliato: personaggio, luogo o avventura.'); $('#bookIdea').focus(); return; }
     if (book.pages.length && !window.confirm('Vuoi sostituire le pagine attuali con una nuova storia e nuovi disegni?')) return;
     const seed = hashText(prompt);
+    const firstSentence = prompt.split(/[.!?]/)[0].trim();
+    const action = firstSentence.match(/^(.{3,75}?)\s+(?:parte|viaggia|va|vive|sogna|vuole|deve|cerca|incontra|decide|attraversa|costruisce|trova|salva|aiuta|sets? off|travels|lives|dreams|wants|must|searches|meets)\b/i);
+    const protagonist = action ? action[1].trim().replace(/^(crea una storia (?:su|con)\s+|racconta di\s+)/i, '') : '';
+    const missionMatch = prompt.match(/\bper\s+(riportare|salvare|aiutare|ritrovare|trovare|scoprire|liberare|recuperare|consegnare|raccogliere|riunire|accompagnare)\s+[^,.!?]*/i);
+    const mission = missionMatch ? missionMatch[1].trim() : 'vivere un’avventura speciale';
+    const hero = protagonist ? protagonist[0].toLocaleUpperCase('it-IT') + protagonist.slice(1) : 'Il protagonista';
+    const heroLower = hero[0].toLocaleLowerCase('it-IT') + hero.slice(1);
     const setting = /mare|oceano|balena|pesce|isola|spiaggia|barca|onda/i.test(prompt) ? 'mare' : /luna|stelle|spazio|pianeta|astronaut|galassia|razzo/i.test(prompt) ? 'cielo' : /bosco|foresta|albero|foglia|prato/i.test(prompt) ? 'bosco' : 'mondo';
     const place = {mare:'sul mare',cielo:'sotto un cielo pieno di stelle',bosco:'nel bosco',mondo:'nel mondo immaginato nel tuo prompt'}[setting];
     const beats = [
-      ['Una giornata speciale', `Tutto comincia così: ${prompt.replace(/[.!?]+$/, '')}. Il protagonista sente che sta per succedere qualcosa di straordinario.`],
-      ['Il primo indizio', `Mentre esplora ${place}, il protagonista trova un piccolo indizio: una luce, un messaggio o una traccia misteriosa. Da dove sarà arrivato?`],
-      ['Un incontro inatteso', 'Lungo il cammino compare un nuovo amico. Ha un’idea diversa e conosce un passaggio che nessuno aveva notato.'],
-      ['La prova da superare', 'Il viaggio si complica. Per un momento sembra impossibile andare avanti, ma fermarsi ad ascoltare aiuta a vedere le cose in un altro modo.'],
-      ['La soluzione brillante', 'Il protagonista ripensa al desiderio iniziale e unisce le forze con il suo nuovo amico. Insieme trovano una soluzione tutta loro.'],
-      ['Un finale da ricordare', 'La missione è compiuta. Tornando a casa, il protagonista porta con sé un ricordo speciale e una nuova idea per la prossima avventura.']
+      ['Una missione speciale', `${hero} ha un compito importante: ${mission}. Prima di partire riceve un indizio luminoso e capisce che l’avventura sarà più grande del previsto.`],
+      ['La pista tra le stelle', `Esplorando ${place}, ${heroLower} segue una scia brillante. Ogni passo lo avvicina alla sua missione e rivela un pezzetto di strada.`],
+      ['Un nuovo compagno', `${hero} incontra un amico che conosce bene quel luogo. Insieme decidono di proseguire: in due è più facile trovare la strada giusta.`],
+      ['L’ostacolo', `Davanti a ${heroLower} appare una prova difficile. La fretta non serve: il nuovo amico ascolta, osserva e nota un dettaglio che può cambiare tutto.`],
+      ['L’idea che illumina', `${hero} mette insieme gli indizi e trova una soluzione originale. Con l’aiuto dell’amico riesce finalmente ad avvicinarsi a ciò che cercava.`],
+      ['Il ritorno felice', `La missione è compiuta: ${heroLower} può ${mission}. Sotto il cielo della sera promette al suo amico che la prossima avventura la vivranno insieme.`]
     ];
     book.pages = beats.map(([title, story], index) => {
-      const page = { id: makeId(), title, story, prompt: `${title}. Illustrazione per ${book.type.toLowerCase()}: ${prompt}. Ambientazione ${place}, personaggi coerenti e palette armoniosa.`, image: '' };
+      const page = { id: makeId(), title, story, prompt: `${title}. Illustrazione per ${book.type.toLowerCase()}: ${prompt}. Ambientazione ${place}, personaggi coerenti e palette armoniosa.`, image: '', generatedImage: true };
       page.image = makeIllustration(book, page, index);
       return page;
     });
