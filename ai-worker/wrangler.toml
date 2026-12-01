@@ -1,0 +1,14 @@
+name = "inklunia-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[[ratelimits]]
+name = "GENERATION_LIMIT"
+namespace_id = "48120601"
+
+  [ratelimits.simple]
+  limit = 12
+  period = 60

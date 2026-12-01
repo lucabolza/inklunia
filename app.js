@@ -2,6 +2,7 @@
   'use strict';
 
   const STORE = 'inklunia-v1-projects';
+  const AI_API_URL = String(window.INKLUNIA_AI_ENDPOINT || '').trim().replace(/\/$/, '');
   const $ = (selector, root = document) => root.querySelector(selector);
   const templates = {
     forest: {
@@ -132,9 +133,19 @@
         } catch { toast('Non riesco a leggere questa immagine. Prova con un JPG o PNG.'); }
       });
       card.querySelector('[data-clear-image]')?.addEventListener('click', () => { page.image = ''; renderEditor(); save(); });
-      card.querySelector('[data-regenerate-image]')?.addEventListener('click', () => {
-        page.image = makeIllustration(book, page, index); page.generatedImage = true;
-        renderEditor(); save(); toast('Disegno aggiornato dal prompt della pagina.');
+      card.querySelector('[data-regenerate-image]')?.addEventListener('click', async event => {
+        if (!AI_API_URL) {
+          page.image = makeIllustration(book, page, index); page.generatedImage = true;
+          renderEditor(); save(); toast('Disegno aggiornato dal prompt della pagina.'); return;
+        }
+        const button = event.currentTarget; button.disabled = true; button.textContent = 'Creo…';
+        try {
+          const result = await callAI('image', { prompt: `${page.prompt || page.story}. Illustrazione originale per albo per bambini, personaggi coerenti, senza testo, composizione quadrata.` });
+          if (!result.image) throw new Error('Il modello non ha restituito un’immagine.');
+          page.image = result.image.startsWith('data:') ? result.image : `data:image/png;base64,${result.image}`;
+          page.generatedImage = true; renderEditor(); save(); toast('Nuova illustrazione AI pronta.');
+        } catch (error) { toast(error.message || 'Non riesco a creare il disegno.'); }
+        finally { if (button.isConnected) { button.disabled = false; button.textContent = 'Ridisegna dal prompt'; } }
       });
     });
   }
@@ -215,7 +226,7 @@
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${cover ? '800 1000' : '800 600'}"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${bg}"/><stop offset="1" stop-color="${coloring ? '#fffdf8' : sea ? '#edf5e6' : '#f8ead2'}"/></linearGradient></defs><rect width="800" height="${cover ? 1000 : 600}" rx="${cover ? 42 : 30}" fill="url(#sky)"/>${stars}<circle cx="${space ? 145 : 680}" cy="${space ? 270 : 120}" r="${space ? 70 : 48}" fill="${coloring ? '#fffdf8' : '#fff1be'}" ${strokeAttr}/>${title}<g transform="translate(0 ${cover ? 190 : 0})">${landscape}${object}${friend}</g><circle cx="700" cy="510" r="4" fill="${coloring ? stroke : '#fff8dc'}"/><circle cx="105" cy="535" r="3" fill="${coloring ? stroke : '#fff8dc'}"/></svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
-  function generateFromPrompt() {
+  function generateFromPromptLocal() {
     syncFields(); const book = activeBook(); const prompt = book.idea.trim();
     if (prompt.length < 8) { toast('Scrivi un prompt un po’ più dettagliato: personaggio, luogo o avventura.'); $('#bookIdea').focus(); return; }
     if (book.pages.length && !window.confirm('Vuoi sostituire le pagine attuali con una nuova storia e nuovi disegni?')) return;
@@ -246,6 +257,54 @@
     renderProjects(); renderEditor(); save();
     toast('La prima storia e i disegni sono pronti. Puoi cambiare testi e prompt in ogni pagina.');
     document.querySelector('.page-card')?.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  async function callAI(path, payload) {
+    const response = await fetch(`${AI_API_URL}/api/${path}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `Servizio AI non disponibile (${response.status}).`);
+    return data;
+  }
+  async function generateFromPrompt() {
+    if (!AI_API_URL) { generateFromPromptLocal(); return; }
+    syncFields(); const book = activeBook(); const prompt = book.idea.trim();
+    if (prompt.length < 8) { toast('Scrivi un prompt un po’ più dettagliato: personaggio, luogo o avventura.'); $('#bookIdea').focus(); return; }
+    if (book.pages.length && !window.confirm('Vuoi sostituire le pagine attuali con una nuova storia e nuovi disegni?')) return;
+    const button = $('#generateBtn'); const originalButton = button.innerHTML;
+    button.disabled = true; button.textContent = 'InkLunia sta scrivendo…';
+    try {
+      const draft = await callAI('story', { prompt, type: book.type, language: book.language, scenes: 6 });
+      if (!draft.title || !Array.isArray(draft.pages) || draft.pages.length < 3) throw new Error('La storia ricevuta non è completa. Riprova tra poco.');
+      book.title = String(draft.title).slice(0, 90);
+      book.pages = draft.pages.slice(0, 6).map(page => ({
+        id: makeId(), title: String(page.title || 'Nuova scena').slice(0, 100),
+        story: String(page.story || '').slice(0, 1400),
+        prompt: String(page.illustrationPrompt || page.prompt || '').slice(0, 1200),
+        image: '', generatedImage: false
+      }));
+      book.cover = makeIllustration(book, { title: book.title, story: prompt, prompt }, hashText(prompt) % 1000, true);
+      renderProjects(); renderEditor(); save();
+      let completed = 0;
+      for (let index = 0; index < book.pages.length; index++) {
+        const page = book.pages[index];
+        button.textContent = `Creo i disegni… ${index + 1}/${book.pages.length}`;
+        try {
+          const result = await callAI('image', { prompt: `${page.prompt}. Illustrazione originale per albo per bambini, personaggi coerenti, senza testo, composizione quadrata.` });
+          if (result.image) { page.image = result.image.startsWith('data:') ? result.image : `data:image/png;base64,${result.image}`; page.generatedImage = true; completed++; }
+        } catch { page.image = ''; }
+        renderEditor(); save();
+      }
+      toast(completed === book.pages.length ? 'Storia e illustrazioni AI pronte. Puoi modificarle pagina per pagina.' : `Storia pronta; ${completed} illustrazioni su ${book.pages.length} completate. Puoi riprovare quelle mancanti.`);
+      document.querySelector('.page-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (error) {
+      toast(error.message || 'Non riesco a contattare il servizio AI. Riprova tra poco.');
+    } finally { button.disabled = false; button.innerHTML = originalButton; }
+  }
+  if ($('#engineNote')) {
+    $('#engineNote').querySelector('p').innerHTML = AI_API_URL
+      ? '<strong>Generazione AI attiva:</strong> storie e illustrazioni vengono create da modelli generativi. Il prompt viene inviato a InkLunia AI su Cloudflare per elaborare il tuo libro.'
+      : '<strong>Generazione AI non ancora attiva:</strong> al momento la demo crea una bozza locale. Quando il servizio InkLunia AI sarà configurato, i prompt verranno inviati al modello generativo per creare storie e immagini.';
   }
   function createOutline() {
     syncFields(); const book = activeBook();

@@ -16,8 +16,15 @@ Il sito non richiede build o framework. Apri `index.html` in un browser oppure p
 - caricamento di illustrazioni per pagina;
 - anteprima del libro, stampa in PDF e copia JSON modificabile.
 
-La generazione locale crea una prima bozza testuale e immagini vettoriali guidate dalle parole del prompt. Non usa un modello generativo AI o servizi esterni.
+La modalità locale crea una prima bozza testuale e immagini vettoriali guidate dalle parole del prompt. Per attivare la generazione con modelli generativi, il repository include un backend Cloudflare Workers AI (`ai-worker/`): crea storie con Gemma e illustrazioni con FLUX. Il codice del browser non contiene chiavi API.
 
-## Funzioni future
+## Attivare l'AI generativa
 
-Per produrre storie più ricche e illustrazioni AI dettagliate servirà collegare un modello tramite un backend. Il sito su GitHub Pages è statico: le chiavi API non vanno mai inserite nel codice del browser. Account, sincronizzazione cloud, abbonamenti e contributi non sono ancora attivi.
+1. Crea o usa un account Cloudflare con Workers AI attivo.
+2. Dalla cartella `ai-worker`, esegui `npx wrangler login` e poi `npx wrangler deploy`.
+3. Copia l'indirizzo `https://inklunia-ai.<sottodominio>.workers.dev` restituito dal deploy.
+4. Incolla l'indirizzo in `ai-config.js` al posto della stringa vuota e pubblica il commit su GitHub.
+
+Workers AI include una quota gratuita di 10.000 Neurons al giorno; raggiunta la quota giornaliera, le nuove generazioni vengono rifiutate fino al reset. Controlla la pagina prezzi Cloudflare prima di cambiare piano o modello. Il Worker applica una limitazione alle richieste per IP; il limite è approssimativo e locale alla singola area Cloudflare.
+
+Gli account, la sincronizzazione cloud, gli abbonamenti e i contributi non sono ancora attivi.
