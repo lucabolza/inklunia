@@ -9,12 +9,14 @@ Il sito non richiede build o framework. Apri `index.html` in un browser oppure p
 ## Funzioni della demo
 
 - più progetti, con salvataggio automatico nel browser;
+- creazione di una storia in sei scene e disegni vettoriali originali dal prompt, direttamente nel browser;
 - tre ispirazioni originali con storie già impostate;
-- scaletta modificabile di otto scene a partire dalla propria idea;
-- caricamento di illustrazioni per pagina, ridimensionate per limitare lo spazio occupato;
-- anteprima del libro e stampa in PDF dal browser;
-- download di una copia JSON modificabile del progetto.
+- scaletta di otto scene, modificabile;
+- caricamento di illustrazioni per pagina;
+- anteprima del libro, stampa in PDF e copia JSON modificabile.
 
-## Limiti attuali
+La generazione locale crea una prima bozza testuale e immagini vettoriali guidate dalle parole del prompt. Non usa un modello generativo AI o servizi esterni.
 
-I progetti restano nel browser e non vengono sincronizzati tra dispositivi. La generazione automatica di testi o immagini, gli account, gli abbonamenti e i contributi non sono ancora attivi. Per abilitarli serviranno servizi server-side e configurazioni di pagamento; non inserire chiavi segrete nel codice del browser.
+## Funzioni future
+
+Per produrre storie più ricche e illustrazioni AI dettagliate servirà collegare un modello tramite un backend. Il sito su GitHub Pages è statico: le chiavi API non vanno mai inserite nel codice del browser. Account, sincronizzazione cloud, abbonamenti e contributi non sono ancora attivi.
