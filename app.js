@@ -47,6 +47,7 @@
 
   function makeId() { return globalThis.crypto?.randomUUID?.() || `book-${Date.now()}-${Math.random().toString(16).slice(2)}`; }
   function escapeHtml(value = '') { return String(value).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch])); }
+  function escapeXml(value = '') { return String(value).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&apos;' }[ch])); }
   function slug(value) { return String(value || 'inklunia').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'inklunia'; }
   function loadBooks() {
     try {
@@ -164,6 +165,77 @@
     renderEditor(); save();
     document.querySelector('.page-card:last-child .page-title')?.focus();
   }
+  function hashText(value) {
+    let hash = 2166136261;
+    for (const char of value) { hash ^= char.charCodeAt(0); hash = Math.imul(hash, 16777619); }
+    return hash >>> 0;
+  }
+  function makeIllustration(book, page, index, cover = false) {
+    const seed = hashText(`${book.idea}|${page.title}|${index}`);
+    const pick = (n) => Math.abs(Math.sin(seed + n * 17.31) * 10000) % 1;
+    const sceneText = `${book.idea} ${page.title} ${page.story} ${page.prompt}`.toLowerCase();
+    const sea = /mare|oceano|balena|pesce|isola|spiaggia|barca|onda/.test(sceneText);
+    const space = /luna|stelle|spazio|pianeta|astronaut|galassia|razzo/.test(sceneText);
+    const night = /notte|buonanotte|buio|sogno|luna|stelle/.test(sceneText);
+    const coloring = book.type === 'Libro da colorare';
+    const palettes = sea ? ['#d7eff0','#8fc7c9','#497f8b','#f4c985'] : space ? ['#e2daf1','#aca0d0','#4c4777','#f2ca78'] : night ? ['#d9e2ef','#a5b9cd','#4d657b','#f3d281'] : ['#e5efdc','#aeca9e','#608368','#edb77e'];
+    const bg = coloring ? '#fffdf8' : palettes[0];
+    const distant = coloring ? 'none' : palettes[1];
+    const foreground = coloring ? 'none' : palettes[2];
+    const accent = coloring ? '#fffdf8' : palettes[3];
+    const stroke = coloring ? '#37443d' : '#405a4a';
+    const character = /volpe|fox/.test(sceneText) ? 'volpe' : /orso|bear/.test(sceneText) ? 'orso' : /coniglio|rabbit|lepre/.test(sceneText) ? 'coniglio' : /riccio|hedgehog/.test(sceneText) ? 'riccio' : /gatto|cat/.test(sceneText) ? 'gatto' : 'amico';
+    const x = 420 + Math.round(pick(1) * 170);
+    const y = 375 + Math.round(pick(2) * 45);
+    const strokeAttr = coloring ? `stroke="${stroke}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"` : '';
+    const shapeFill = coloring ? '#fffdf8' : accent;
+    const stars = Array.from({length: 12}, (_, i) => {
+      const sx = Math.round(pick(i + 3) * 780 + 10), sy = Math.round(pick(i + 15) * 240 + 15), r = Math.round(pick(i + 27) * 4 + 2);
+      return `<circle cx="${sx}" cy="${sy}" r="${r}" fill="${coloring ? '#fffdf8' : '#fff8dd'}" ${coloring ? strokeAttr : ''}/>`;
+    }).join('');
+    const landscape = sea
+      ? `<path d="M0 360 Q100 320 210 360 T430 360 T650 355 T850 360 V620 H0Z" fill="${distant}" ${strokeAttr}/><path d="M0 430 Q120 390 260 430 T520 430 T850 425 V620 H0Z" fill="${foreground}" ${strokeAttr}/><path d="M0 470 Q100 450 210 470 T430 470 T650 470 T850 465" fill="none" stroke="${coloring ? stroke : '#eff9e9'}" stroke-width="7"/>`
+      : `<path d="M0 390 Q160 315 320 390 T640 380 T850 390 V620 H0Z" fill="${distant}" ${strokeAttr}/><path d="M0 455 Q160 405 300 455 T600 445 T850 455 V620 H0Z" fill="${foreground}" ${strokeAttr}/>`;
+    const ears = character === 'volpe' || character === 'gatto'
+      ? `<path d="M${x-55} ${y-50} l-17 -55 49 32 M${x+24} ${y-73} l43 -34 -3 70" fill="${shapeFill}" ${strokeAttr}/>`
+      : character === 'coniglio'
+        ? `<ellipse cx="${x-24}" cy="${y-86}" rx="17" ry="46" fill="${shapeFill}" ${strokeAttr}/><ellipse cx="${x+24}" cy="${y-89}" rx="17" ry="46" fill="${shapeFill}" ${strokeAttr}/>`
+        : `<path d="M${x-44} ${y-34} q-35 -50 -3 -48 q26 4 25 43 M${x+20} ${y-39} q20 -55 47 -35 q16 25 -17 57" fill="${shapeFill}" ${strokeAttr}/>`;
+    const friend = `<g>${ears}<ellipse cx="${x}" cy="${y}" rx="67" ry="73" fill="${shapeFill}" ${strokeAttr}/><ellipse cx="${x-24}" cy="${y-7}" rx="6" ry="9" fill="${stroke}"/><ellipse cx="${x+24}" cy="${y-7}" rx="6" ry="9" fill="${stroke}"/><path d="M${x-13} ${y+19} q13 14 26 0" fill="none" ${strokeAttr}/><circle cx="${x-43}" cy="${y+13}" r="10" fill="${coloring ? '#fffdf8' : '#e98f83'}" opacity=".8"/><circle cx="${x+43}" cy="${y+13}" r="10" fill="${coloring ? '#fffdf8' : '#e98f83'}" opacity=".8"/></g>`;
+    const object = sea
+      ? `<g transform="translate(${90 + Math.round(pick(48)*80)} 372)"><path d="M0 35 Q45 76 90 35 L74 70 H17Z" fill="${coloring ? '#fffdf8' : '#e5a487'}" ${strokeAttr}/><path d="M44 28 V-10 L72 25Z" fill="${coloring ? '#fffdf8' : '#f7e6bf'}" ${strokeAttr}/></g>`
+      : space
+        ? `<circle cx="${105 + Math.round(pick(49)*60)}" cy="${330 + Math.round(pick(50)*60)}" r="44" fill="${coloring ? '#fffdf8' : '#f1d98e'}" ${strokeAttr}/><path d="M94 331 q15 -18 30 0 M98 350 q13 9 25 0" fill="none" ${strokeAttr}/>`
+        : `<g transform="translate(${80 + Math.round(pick(51)*100)} 375)"><path d="M0 115 V18 M0 50 Q-50 30 -32 -8 Q12 -6 0 50 M0 72 Q42 42 57 16 Q71 64 0 72" fill="${coloring ? '#fffdf8' : '#71946e'}" ${strokeAttr}/></g>`;
+    const title = cover ? `<text x="400" y="125" text-anchor="middle" font-family="Georgia,serif" font-size="55" font-weight="700" fill="${coloring ? stroke : '#314d3d'}">${escapeXml(book.title || 'La tua storia')}</text><text x="400" y="174" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" letter-spacing="5" fill="${coloring ? stroke : '#617969'}">UN LIBRO INKLUNIA</text>` : '';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${cover ? '800 1000' : '800 600'}"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${bg}"/><stop offset="1" stop-color="${coloring ? '#fffdf8' : sea ? '#edf5e6' : '#f8ead2'}"/></linearGradient></defs><rect width="800" height="${cover ? 1000 : 600}" rx="${cover ? 42 : 30}" fill="url(#sky)"/>${stars}<circle cx="${space ? 145 : 680}" cy="${space ? 270 : 120}" r="${space ? 70 : 48}" fill="${coloring ? '#fffdf8' : '#fff1be'}" ${strokeAttr}/>${title}<g transform="translate(0 ${cover ? 190 : 0})">${landscape}${object}${friend}</g><circle cx="700" cy="510" r="4" fill="${coloring ? stroke : '#fff8dc'}"/><circle cx="105" cy="535" r="3" fill="${coloring ? stroke : '#fff8dc'}"/></svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+  function generateFromPrompt() {
+    syncFields(); const book = activeBook(); const prompt = book.idea.trim();
+    if (prompt.length < 8) { toast('Scrivi un prompt un po’ più dettagliato: personaggio, luogo o avventura.'); $('#bookIdea').focus(); return; }
+    if (book.pages.length && !window.confirm('Vuoi sostituire le pagine attuali con una nuova storia e nuovi disegni?')) return;
+    const seed = hashText(prompt);
+    const setting = /mare|oceano|balena|pesce|isola|spiaggia|barca|onda/i.test(prompt) ? 'mare' : /luna|stelle|spazio|pianeta|astronaut|galassia|razzo/i.test(prompt) ? 'cielo' : /bosco|foresta|albero|foglia|prato/i.test(prompt) ? 'bosco' : 'mondo';
+    const place = {mare:'sul mare',cielo:'sotto un cielo pieno di stelle',bosco:'nel bosco',mondo:'nel mondo immaginato nel tuo prompt'}[setting];
+    const beats = [
+      ['Una giornata speciale', `Tutto comincia così: ${prompt.replace(/[.!?]+$/, '')}. Il protagonista sente che sta per succedere qualcosa di straordinario.`],
+      ['Il primo indizio', `Mentre esplora ${place}, il protagonista trova un piccolo indizio: una luce, un messaggio o una traccia misteriosa. Da dove sarà arrivato?`],
+      ['Un incontro inatteso', 'Lungo il cammino compare un nuovo amico. Ha un’idea diversa e conosce un passaggio che nessuno aveva notato.'],
+      ['La prova da superare', 'Il viaggio si complica. Per un momento sembra impossibile andare avanti, ma fermarsi ad ascoltare aiuta a vedere le cose in un altro modo.'],
+      ['La soluzione brillante', 'Il protagonista ripensa al desiderio iniziale e unisce le forze con il suo nuovo amico. Insieme trovano una soluzione tutta loro.'],
+      ['Un finale da ricordare', 'La missione è compiuta. Tornando a casa, il protagonista porta con sé un ricordo speciale e una nuova idea per la prossima avventura.']
+    ];
+    book.pages = beats.map(([title, story], index) => {
+      const page = { id: makeId(), title, story, prompt: `${title}. Illustrazione per ${book.type.toLowerCase()}: ${prompt}. Ambientazione ${place}, personaggi coerenti e palette armoniosa.`, image: '' };
+      page.image = makeIllustration(book, page, index);
+      return page;
+    });
+    book.cover = makeIllustration(book, {title:book.title,story:prompt,prompt}, seed % 1000, true);
+    renderProjects(); renderEditor(); save();
+    toast('La prima storia e i disegni sono pronti. Puoi cambiare testi e prompt in ogni pagina.');
+    document.querySelector('.page-card')?.scrollIntoView({behavior:'smooth',block:'center'});
+  }
   function createOutline() {
     syncFields(); const book = activeBook();
     if (!book.idea.trim()) { toast('Scrivi prima una breve idea nella trama.'); $('#bookIdea').focus(); return; }
@@ -223,6 +295,7 @@
   function newBook() { syncFields(); const book = blankBook(); books.unshift(book); activeId = book.id; renderProjects(); renderEditor(); save(); $('#bookTitle').focus(); }
   $('#newBookBtn').addEventListener('click', newBook); $('#sidebarNewBtn').addEventListener('click', newBook);
   $('#addPageBtn').addEventListener('click', () => addPage()); $('#outlineBtn').addEventListener('click', createOutline);
+  $('#generateBtn').addEventListener('click', generateFromPrompt);
   $('#previewBtn')?.addEventListener('click', openPreview);
   $('#closePreview').addEventListener('click', closePreview);
   $('#previewModal').addEventListener('click', event => { if (event.target.id === 'previewModal') closePreview(); });
