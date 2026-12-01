@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f1e8">
-  <meta name="description" content="InkLunia: crea storie illustrate, libri da colorare e piccoli mondi da condividere.">
-  <title>InkLunia — Le storie prendono forma</title>
+  <meta name="description" content="InkLunia è il laboratorio creativo per ideare, scrivere e impaginare libri illustrati per bambini.">
+  <title>InkLunia — Dove le storie prendono vita</title>
+  <link rel="icon" href="assets/inklunia-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -14,107 +15,115 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="InkLunia, pagina iniziale">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><b>✦</b></span>
       <span>ink<span class="brand-l">lunia</span></span>
     </a>
     <nav class="main-nav" aria-label="Navigazione principale">
+      <a href="#ispirazioni">Ispirazioni</a>
       <a href="#come-funziona">Come funziona</a>
       <a href="#laboratorio">Laboratorio</a>
       <a href="#piani">Piani</a>
     </nav>
-    <button class="button button-small button-dark" data-scroll="laboratorio">Crea un libro <span aria-hidden="true">↗</span></button>
+    <button class="button button-small button-dark" data-scroll="laboratorio">Entra nel laboratorio <span aria-hidden="true">↗</span></button>
   </header>
 
   <main>
     <section class="hero section-wrap" id="home">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> IL TUO LABORATORIO DI STORIE</p>
-        <h1>Le storie più belle<br>iniziano con <em>un’idea.</em></h1>
-        <p class="hero-text">Dai forma ai tuoi mondi: scrivi una storia, organizza le pagine, aggiungi le illustrazioni e prepara il tuo libro da stampare.</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> IL TUO MONDO, IN UN LIBRO</p>
+        <h1>Le storie non si<br>aspettano. Si <em>creano.</em></h1>
+        <p class="hero-text">Dai una forma alle tue idee: inventa i personaggi, costruisci le pagine e prepara un libro illustrato tutto tuo.</p>
         <div class="hero-actions">
-          <button class="button button-primary" data-scroll="laboratorio">Inizia a creare <span aria-hidden="true">→</span></button>
-          <a class="text-link" href="#come-funziona">Scopri come funziona <span aria-hidden="true">↓</span></a>
+          <button class="button button-primary" data-scroll="laboratorio">Crea la tua storia <span aria-hidden="true">→</span></button>
+          <a class="text-link" href="#ispirazioni">Guarda cosa puoi creare <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-note"><span class="tiny-spark">✦</span> Le tue idee restano tue. I progetti vengono salvati su questo dispositivo.</div>
+        <div class="hero-proof"><span class="proof-icon">✳</span><span><strong>Il tuo spazio creativo</strong><br>Le bozze restano salvate nel tuo browser.</span></div>
       </div>
-      <div class="hero-art" aria-label="Illustrazione stilizzata di un bosco incantato">
-        <div class="sun-orb"></div><div class="hero-moon">✦</div>
-        <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
-        <div class="hill hill-back"></div><div class="hill hill-front"></div>
-        <div class="storybook">
-          <div class="book-spine"></div>
-          <div class="book-art">
-            <span class="book-star star-a">✦</span><span class="book-star star-b">✧</span>
-            <div class="book-tree"><b></b><i></i><i></i><i></i><span></span></div>
-            <div class="book-hill"></div>
-            <div class="book-label">una storia<br>da inventare</div>
-          </div>
+      <div class="hero-art" aria-label="Tre copertine illustrate create con InkLunia">
+        <div class="art-halo"></div><span class="art-star star-one">✦</span><span class="art-star star-two">✧</span><span class="art-star star-three">✳</span>
+        <div class="cover-stack">
+          <figure class="cover cover-back"><img src="assets/cover-colors.svg" alt="Copertina La festa dei colori"><figcaption>COLORA IL TUO MONDO</figcaption></figure>
+          <figure class="cover cover-mid"><img src="assets/cover-moon.svg" alt="Copertina Luna e il mare di carta"><figcaption>UN MARE DI IDEE</figcaption></figure>
+          <figure class="cover cover-front"><img src="assets/cover-forest.svg" alt="Copertina Il bosco delle piccole luci"><figcaption>STORIE CHE FANNO LUCE</figcaption></figure>
         </div>
-        <div class="floating-leaf leaf-one">✳</div><div class="floating-leaf leaf-two">✦</div>
-        <div class="art-caption"><span class="caption-dot"></span> Un mondo nuovo, pagina dopo pagina</div>
+        <div class="floating-note note-top"><span>✦</span> Un’idea diventa un mondo</div>
+        <div class="floating-note note-bottom"><span class="note-dot"></span> Progetto pronto per la stampa</div>
+        <div class="art-ground"></div>
       </div>
     </section>
 
-    <section class="trust-strip">
-      <span>PER STORIE ILLUSTRATE</span><b>✳</b><span>LIBRI DA COLORARE</span><b>✳</b><span>PROGETTI EDUCATIVI</span><b>✳</b><span>FANTASIA SENZA FRETTA</span>
+    <section class="ribbon" aria-label="Tipi di libro"><div><span>STORIE ILLUSTRATE</span><i>✳</i><span>FIABE DELLA BUONANOTTE</span><i>✳</i><span>LIBRI DA COLORARE</span><i>✳</i><span>MONDI EDUCATIVI</span><i>✳</i><span>STORIE ILLUSTRATE</span><i>✳</i><span>FIABE DELLA BUONANOTTE</span></div></section>
+
+    <section class="section-wrap inspiration-section" id="ispirazioni">
+      <div class="section-heading heading-split">
+        <div><p class="eyebrow">APRI UNA PAGINA BIANCA</p><h2>Ogni libro comincia<br>con una <em>scintilla.</em></h2></div>
+        <p>Un bosco che parla, una balena curiosa, una squadra di animaletti pasticcioni. Scegli un’ispirazione e trasformala nella tua storia.</p>
+      </div>
+      <div class="inspiration-grid">
+        <article class="inspiration-card inspiration-forest"><img src="assets/cover-forest.svg" alt="Copertina del libro Il bosco delle piccole luci"><div class="inspiration-info"><span class="mini-label">STORIA ILLUSTRATA · 8 SCENE</span><h3>Il bosco delle piccole luci</h3><button class="text-button" data-template="forest">Parti da questa idea <span>→</span></button></div></article>
+        <article class="inspiration-card inspiration-moon"><img src="assets/cover-moon.svg" alt="Copertina del libro Luna e il mare di carta"><div class="inspiration-info"><span class="mini-label">FIABA DELLA BUONANOTTE</span><h3>Luna e il mare di carta</h3><button class="text-button" data-template="moon">Parti da questa idea <span>→</span></button></div></article>
+        <article class="inspiration-card inspiration-colors"><img src="assets/cover-colors.svg" alt="Copertina del libro da colorare La festa dei colori"><div class="inspiration-info"><span class="mini-label">LIBRO DA COLORARE</span><h3>La festa dei colori</h3><button class="text-button" data-template="colors">Parti da questa idea <span>→</span></button></div></article>
+      </div>
+      <p class="inspiration-caption"><span>✦</span> Le copertine sono esempi originali creati per InkLunia. Puoi usarle come punto di partenza o inventare tutto da zero.</p>
     </section>
 
-    <section class="section-wrap how-section" id="come-funziona">
-      <div class="section-heading">
-        <p class="eyebrow">UN PROCESSO SEMPLICE</p>
-        <h2>Dalla prima idea<br>al libro finito.</h2>
-        <p>Un laboratorio ordinato per tenere insieme trama, personaggi, pagine e immagini, senza perdere il filo.</p>
-      </div>
-      <div class="steps-grid">
-        <article class="step-card"><span class="step-number">01</span><div class="step-icon icon-idea">✎</div><h3>Immagina</h3><p>Scegli il tipo di libro, il tono e il pubblico. Parti da una frase o da una storia già pronta.</p></article>
-        <article class="step-card"><span class="step-number">02</span><div class="step-icon icon-pages">▤</div><h3>Costruisci</h3><p>Dividi il racconto in pagine, scrivi le scene e aggiungi le illustrazioni che hai creato o caricato.</p></article>
-        <article class="step-card"><span class="step-number">03</span><div class="step-icon icon-book">✧</div><h3>Esporta</h3><p>Rivedi l’anteprima e prepara una versione stampabile del tuo libro, pronta da condividere.</p></article>
+    <section class="process-section" id="come-funziona">
+      <div class="section-wrap process-wrap">
+        <div class="process-heading"><p class="eyebrow">DAL PENSIERO ALLA COPERTINA</p><h2>La tua storia.<br>Il tuo ritmo.</h2><p>Un laboratorio semplice per dare struttura alla fantasia senza farla stare nei margini.</p><button class="button button-outline" data-scroll="laboratorio">Prova il laboratorio <span>→</span></button></div>
+        <div class="process-steps">
+          <article class="process-step"><div class="step-marker">01<span>✎</span></div><div><h3>Accendi l’idea</h3><p>Scegli il tipo di libro, la lingua e l’atmosfera. Puoi iniziare con una frase sola.</p></div></article>
+          <article class="process-step"><div class="step-marker">02<span>✳</span></div><div><h3>Dai voce alle pagine</h3><p>Costruisci la trama scena dopo scena. Rivedi il testo e aggiungi le illustrazioni.</p></div></article>
+          <article class="process-step"><div class="step-marker">03<span>↗</span></div><div><h3>Portalo nel mondo</h3><p>Controlla l’anteprima e prepara il PDF del tuo libro per stamparlo o condividerlo.</p></div></article>
+        </div>
+        <div class="process-decoration" aria-hidden="true"><span>una pagina</span><b>✦</b><span>alla volta</span></div>
       </div>
     </section>
 
     <section class="workspace-section" id="laboratorio">
       <div class="section-wrap workspace-wrap">
-        <div class="workspace-intro">
-          <div><p class="eyebrow">IL LABORATORIO INKLUNIA</p><h2>Cominciamo<br>dal tuo prossimo libro.</h2></div>
-          <p>Compila i dettagli qui sotto. Puoi salvare il progetto e riprenderlo quando vuoi da questo browser.</p>
-        </div>
+        <div class="workspace-intro"><div><p class="eyebrow">IL LABORATORIO INKLUNIA</p><h2>La prossima storia<br>è tutta <em>tua.</em></h2></div><p>Scrivi, riordina, prova. La bozza si salva automaticamente su questo dispositivo mentre lavori.</p></div>
         <div class="builder-shell">
           <aside class="builder-sidebar">
-            <div class="sidebar-top"><span class="sidebar-label">IL MIO LABORATORIO</span><button class="icon-button" id="newBookBtn" aria-label="Nuovo libro" title="Nuovo libro">＋</button></div>
+            <div class="sidebar-top"><span class="sidebar-label">I TUOI PROGETTI</span><button class="icon-button" id="newBookBtn" aria-label="Crea un nuovo libro" title="Nuovo libro">＋</button></div>
             <div class="project-list" id="projectList"></div>
-            <div class="sidebar-help"><span>✦</span><p><strong>Un consiglio</strong><br>Una pagina, una scena. Lascia spazio alle immagini.</p></div>
+            <div class="sidebar-help"><span>✦</span><p><strong>Scrivi a modo tuo</strong><br>Puoi cambiare ogni testo e riscrivere ogni scena.</p></div>
+            <button class="sidebar-new" id="sidebarNewBtn">＋ Nuovo progetto</button>
           </aside>
           <section class="editor-area" aria-label="Editor del libro">
-            <div class="editor-header"><div><span class="status-pill"><span></span> BOZZA SALVATA</span><h3 id="editorTitle">Il mio nuovo libro</h3></div><div class="editor-actions"><button class="button button-outline" id="saveBtn">Salva</button><button class="button button-dark" id="printBtn">Esporta PDF <span aria-hidden="true">↗</span></button></div></div>
+            <div class="editor-header"><div><span class="status-pill"><span></span> <span id="saveStatus">BOZZA PRONTA</span></span><h3 id="editorTitle">Il mio nuovo libro</h3></div><div class="editor-actions"><button class="button button-outline" id="saveBtn">Salva</button><button class="button button-outline" id="previewBtn">Anteprima</button><button class="button button-dark" id="printBtn">Esporta PDF <span aria-hidden="true">↗</span></button><button class="button button-outline" id="exportProjectBtn" title="Scarica una copia modificabile del progetto">Scarica copia</button></div></div>
+            <div class="editor-progress"><span id="progressText">Il tuo viaggio comincia qui</span><div class="progress-track"><i id="progressBar"></i></div></div>
             <div class="book-fields">
               <label class="field field-wide">Titolo del libro<input id="bookTitle" type="text" maxlength="90" placeholder="Es. Lino e il cuore del bosco"></label>
               <label class="field">Tipo di libro<select id="bookType"><option>Storia illustrata</option><option>Libro da colorare</option><option>Fiaba della buonanotte</option><option>Libro educativo</option></select></label>
               <label class="field">Lingua<select id="bookLanguage"><option>Italiano</option><option>English</option><option>Français</option><option>Deutsch</option><option>Español</option></select></label>
-              <label class="field field-wide">Idea o trama<textarea id="bookIdea" rows="3" placeholder="Racconta in poche righe cosa succede nel tuo libro..."></textarea></label>
+              <label class="field field-wide">Idea o trama<textarea id="bookIdea" rows="3" placeholder="Chi incontriamo? Che cosa succede? Quale sorpresa aspetta il protagonista?"></textarea><span class="field-hint">Non serve avere già tutto in mente. La prima frase basta.</span></label>
             </div>
-            <div class="outline-row"><div><strong>Le pagine del libro</strong><span id="pageCount">0 pagine</span></div><div class="page-actions"><button class="button button-soft" id="outlineBtn">Crea una scaletta</button><button class="button button-soft" id="addPageBtn">＋ Aggiungi pagina</button></div></div>
+            <div class="outline-row"><div><strong>Le pagine del libro</strong><span id="pageCount">0 pagine</span></div><div class="page-actions"><button class="button button-soft" id="outlineBtn"><span>✦</span> Crea una scaletta</button><button class="button button-soft" id="addPageBtn">＋ Aggiungi pagina</button></div></div>
             <div class="page-list" id="pageList"></div>
-            <div class="engine-note"><span class="note-icon">✦</span><p><strong>Illustrazioni:</strong> in questa prima versione puoi caricare le tue immagini direttamente sulle pagine. La generazione automatica verrà aggiunta quando sarà collegato un motore grafico.</p></div>
+            <div class="engine-note"><span class="note-icon">✧</span><p><strong>Illustrazioni:</strong> carica le tue immagini e scrivi la descrizione della scena. La generazione automatica verrà aggiunta quando sarà collegato il motore grafico.</p></div>
           </section>
         </div>
+        <div class="workspace-foot"><span>✦</span> I progetti vengono conservati in questo browser. Scarica il PDF per tenerne una copia.</div>
       </div>
     </section>
 
-    <section class="section-wrap pricing-section" id="piani">
-      <div class="pricing-heading"><p class="eyebrow">UN PROGETTO CHE CRESCE CON TE</p><h2>Inizia gratis.<br><em>Scegli tu</em> come sostenerlo.</h2><p>Il laboratorio parte gratuito. Stiamo definendo i costi della generazione delle immagini prima di attivare gli abbonamenti.</p></div>
+    <section class="pricing-section section-wrap" id="piani">
+      <div class="pricing-heading"><p class="eyebrow">UN LABORATORIO CHE CRESCE CON TE</p><h2>La fantasia è gratis.<br>Gli strumenti <em>crescono insieme.</em></h2><p>La prima versione di InkLunia è aperta a tutti. Stiamo definendo il modo giusto per sostenere le funzioni avanzate.</p></div>
       <div class="pricing-grid">
-        <article class="price-card"><span class="price-tag">PER COMINCIARE</span><h3>Gratis</h3><p class="price-description">Prova il laboratorio e organizza le tue prime storie.</p><div class="price-value">€0 <small>/ per sempre</small></div><ul><li>Progetti salvati nel browser</li><li>Editor di pagine e testi</li><li>Caricamento delle tue immagini</li><li>Esportazione tramite stampa PDF</li></ul><button class="button button-outline full-width" data-scroll="laboratorio">Apri il laboratorio</button></article>
-        <article class="price-card price-featured"><span class="price-tag">IN PREPARAZIONE</span><h3>InkLunia Plus</h3><p class="price-description">Per chi crea libri più lunghi e vuole strumenti avanzati.</p><div class="price-value">In arrivo</div><ul><li>Più progetti e spazio cloud</li><li>Strumenti avanzati di impaginazione</li><li>Generazione di illustrazioni</li><li>Esportazioni pronte per la stampa</li></ul><button class="button button-light full-width" disabled>Abbonamento in arrivo</button></article>
-        <article class="price-card"><span class="price-tag">SE TI VA</span><h3>Offerta libera</h3><p class="price-description">Aiuta InkLunia a crescere con un contributo facoltativo.</p><div class="price-value">A tua scelta</div><ul><li>Nessun pagamento obbligatorio</li><li>Nessun rinnovo automatico</li><li>Sostieni nuove funzioni</li><li>Ogni contributo è apprezzato</li></ul><button class="button button-outline full-width" id="donationBtn">Contributo in arrivo</button></article>
+        <article class="price-card"><span class="price-tag">PER COMINCIARE</span><h3>Base</h3><p class="price-description">Tutto quello che serve per dare ordine alle prime idee.</p><div class="price-value">Gratis <small>sempre</small></div><ul><li>Progetti salvati nel browser</li><li>Editor di pagine e testi</li><li>Caricamento delle tue immagini</li><li>Esportazione PDF</li></ul><button class="button button-outline full-width" data-scroll="laboratorio">Apri il laboratorio</button></article>
+        <article class="price-card price-featured"><span class="price-tag">IN PREPARAZIONE</span><h3>InkLunia Plus</h3><p class="price-description">Più spazio e strumenti per libri pronti a partire.</p><div class="price-value">In arrivo</div><ul><li>Progetti e salvataggio cloud</li><li>Impaginazione avanzata</li><li>Generazione di illustrazioni</li><li>Esportazioni per la stampa</li></ul><button class="button button-light full-width" disabled>Abbonamento in arrivo</button></article>
+        <article class="price-card"><span class="price-tag">SE TI VA</span><h3>Offerta libera</h3><p class="price-description">Un contributo facoltativo per aiutare il progetto a crescere.</p><div class="price-value">A tua scelta</div><ul><li>Nessun pagamento obbligatorio</li><li>Nessun rinnovo automatico</li><li>Sostieni nuove funzioni</li><li>Ogni contributo conta</li></ul><button class="button button-outline full-width" id="donationBtn">Contributo in arrivo</button></article>
       </div>
-      <p class="price-footnote">Gli abbonamenti e i contributi non sono ancora attivi. Non viene richiesto alcun pagamento in questa versione.</p>
+      <p class="price-footnote">Abbonamenti e contributi non sono ancora attivi. In questa versione non viene richiesto alcun pagamento.</p>
     </section>
 
-    <section class="closing-cta"><div class="closing-spark">✦</div><p class="eyebrow">IL PROSSIMO MONDO È IL TUO</p><h2>Che storia<br>vuoi raccontare?</h2><button class="button button-primary" data-scroll="laboratorio">Apri il laboratorio <span aria-hidden="true">→</span></button></section>
+    <section class="closing-cta"><div class="closing-spark">✦</div><p class="eyebrow">C’È SEMPRE SPAZIO PER UNA STORIA</p><h2>Apri il libro.<br>Il resto viene da sé.</h2><button class="button button-primary" data-scroll="laboratorio">Inizia la tua storia <span>→</span></button></section>
   </main>
 
-  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>ink<span class="brand-l">lunia</span></span></a><p>Storie e immagini nate dalla fantasia.</p><span>© 2026 InkLunia</span></footer>
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><b>✦</b></span><span>ink<span class="brand-l">lunia</span></span></a><p>Storie e immagini nate dalla fantasia.</p><div class="footer-right"><a href="#piani">Piani</a><a href="#laboratorio">Il laboratorio</a><span>© 2026 InkLunia</span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="previewModal" aria-hidden="true"><section class="preview-modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle"><button class="modal-close" id="closePreview" aria-label="Chiudi anteprima">×</button><div id="previewContent"></div></section></div>
+  <div id="printDocument" aria-hidden="true"></div>
   <script src="app.js"></script>
 </body>
 </html>
