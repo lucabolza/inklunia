@@ -10,6 +10,7 @@ Il sito non richiede build o framework. Apri `index.html` in un browser oppure p
 
 - più progetti, con salvataggio automatico nel browser;
 - creazione di una storia in sei scene e disegni vettoriali originali dal prompt, direttamente nel browser;
+- prompt e ridisegno modificabili per ogni singola pagina;
 - tre ispirazioni originali con storie già impostate;
 - scaletta di otto scene, modificabile;
 - caricamento di illustrazioni per pagina;
